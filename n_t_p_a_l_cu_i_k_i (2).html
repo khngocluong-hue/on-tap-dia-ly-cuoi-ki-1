@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Địa lí cuối kì I – Địa lí 11 (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #1e1145;
+      --bg-2: #0f0826;
+      --red: #e21b3c;
+      --blue: #1368ce;
+      --yellow: #d89e00;
+      --green: #26890c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 12% 10%, #3b1d7a 0%, var(--bg-1) 42%, var(--bg-2) 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .kahoot-btn {
+      transition: transform 0.14s ease, filter 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28), 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+    .kahoot-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+    .kahoot-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+    }
+    .kahoot-0 { background: linear-gradient(135deg, var(--red), #be123c); }
+    .kahoot-1 { background: linear-gradient(135deg, var(--blue), #1d4ed8); }
+    .kahoot-2 { background: linear-gradient(135deg, var(--yellow), #b45309); }
+    .kahoot-3 { background: linear-gradient(135deg, var(--green), #15803d); }
+
+    .ans-correct {
+      background: linear-gradient(135deg, #16a34a, #15803d) !important;
+      box-shadow: 0 0 0 4px #86efac, 0 12px 28px rgba(34, 197, 94, 0.45) !important;
+      opacity: 1 !important;
+    }
+    .ans-wrong {
+      background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+      box-shadow: 0 0 0 4px #fca5a5 !important;
+      opacity: 0.95 !important;
+    }
+    .ans-dim {
+      opacity: 0.34 !important;
+      filter: grayscale(0.45);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.28s ease; }
+
+    .highlight-ring {
+      box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.55) !important;
+      border-color: #fb923c !important;
+    }
+
+    .nav-scroll::-webkit-scrollbar { height: 4px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 999px; }
+
+    table.theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.theory-table th, table.theory-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.theory-table th {
+      background: #ede9fe;
+      color: #3b0764;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="fixed -top-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none"></div>
+  <div class="fixed -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 pb-16">
+    <!-- TOP HEADER & NAV TABS -->
+    <header class="glass rounded-2xl p-3 sm:p-4 mb-5 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-lg shrink-0">
+            🌍
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-tight">
+              Ôn tập Địa lí cuối kì I
+            </h1>
+            <p class="text-xs sm:text-sm text-violet-200 font-medium">
+              Địa lí 11 • Năm học 2026–2027 • Đầy đủ 100% câu hỏi &amp; lý thuyết
+            </p>
+          </div>
+        </div>
+
+        <nav class="nav-scroll flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Điều hướng chính">
+          <button type="button" data-tab="home" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md">
+            🏠 Trang chủ
+          </button>
+          <button type="button" data-tab="quiz" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-100 hover:bg-white/10">
+            🎮 Quiz (43 câu)
+          </button>
+          <button type="button" data-tab="tf" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-100 hover:bg-white/10">
+            ✅ Đúng / Sai (5 câu)
+          </button>
+          <button type="button" data-tab="short" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-100 hover:bg-white/10">
+            ✍️ Trả lời ngắn (8 câu)
+          </button>
+          <button type="button" data-tab="theory" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-100 hover:bg-white/10">
+            📖 Lý thuyết
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
+    <section id="tab-home" class="fade-up space-y-5">
+      <div class="glass rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold">
+          📚 Đề cương ôn tập học kì I • SGK Địa lí 11
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mt-4 mb-3 tracking-tight">
+          Chinh phục Địa lí 11 cuối kì I
+        </h2>
+        <p class="text-violet-200 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          Ứng dụng tổng hợp đầy đủ câu hỏi trắc nghiệm phân theo <strong>3 bài riêng biệt (Bài 11: 13 câu, Bài 12: 15 câu, Bài 13: 15 câu)</strong>, phần <strong>Đúng / Sai (5 câu – 20 ý)</strong>, <strong>Trả lời ngắn (8 câu)</strong> và <strong>Lý thuyết đầy đủ</strong> có bảng biểu giống hệt đề cương.
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-7 text-left">
+          <button type="button" onclick="switchTab('quiz')" class="glass rounded-2xl p-4 hover:bg-white/15 transition border border-white/15">
+            <div class="text-2xl mb-1.5">🎮</div>
+            <div class="font-black text-base text-white">Quiz Trắc nghiệm</div>
+            <div class="text-xs text-violet-200 mt-0.5">43 câu: Bài 11 (13), Bài 12 (15), Bài 13 (15)</div>
+          </button>
+          <button type="button" onclick="switchTab('tf')" class="glass rounded-2xl p-4 hover:bg-white/15 transition border border-white/15">
+            <div class="text-2xl mb-1.5">✅</div>
+            <div class="font-black text-base text-white">Đúng / Sai</div>
+            <div class="text-xs text-violet-200 mt-0.5">5 câu lớn (20 ý a, b, c, d) phủ đủ 3 bài</div>
+          </button>
+          <button type="button" onclick="switchTab('short')" class="glass rounded-2xl p-4 hover:bg-white/15 transition border border-white/15">
+            <div class="text-2xl mb-1.5">✍️</div>
+            <div class="font-black text-base text-white">Trả lời ngắn</div>
+            <div class="text-xs text-violet-200 mt-0.5">8 câu điền số liệu &amp; mốc năm chính xác</div>
+          </button>
+          <button type="button" onclick="switchTab('theory')" class="glass rounded-2xl p-4 hover:bg-white/15 transition border border-white/15">
+            <div class="text-2xl mb-1.5">📖</div>
+            <div class="font-black text-base text-white">Lý thuyết đầy đủ</div>
+            <div class="text-xs text-violet-200 mt-0.5">Bài 11, 12, 13 có tìm kiếm &amp; bảng biểu</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cấu trúc đề kiểm tra -->
+      <div class="glass rounded-3xl p-5 sm:p-7 shadow-xl">
+        <h3 class="text-xl font-black text-amber-300 mb-4 flex items-center gap-2">
+          <span>📋</span> I. Cấu trúc đề kiểm tra học kì I (70% trắc nghiệm, 30% tự luận)
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/10">
+            <div class="text-xs uppercase font-bold text-amber-200">Phần 1 • Trắc nghiệm</div>
+            <div class="text-lg font-black mt-1">3 điểm – 12 câu</div>
+            <p class="text-xs text-violet-200 mt-1">Trắc nghiệm nhiều lựa chọn (A/B/C/D).</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/10">
+            <div class="text-xs uppercase font-bold text-emerald-300">Phần 2 • Đúng / Sai</div>
+            <div class="text-lg font-black mt-1">3 điểm – 3 câu</div>
+            <p class="text-xs text-violet-200 mt-1">Mỗi câu gồm 4 ý a, b, c, d.</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/10">
+            <div class="text-xs uppercase font-bold text-sky-300">Phần 3 • Trả lời ngắn</div>
+            <div class="text-lg font-black mt-1">1 điểm – 4 câu</div>
+            <p class="text-xs text-violet-200 mt-1">Điền số liệu hoặc từ khóa ngắn gọn.</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/10">
+            <div class="text-xs uppercase font-bold text-pink-300">Phần 4 • Tự luận</div>
+            <div class="text-lg font-black mt-1">3 điểm</div>
+            <p class="text-xs text-violet-200 mt-1">Vẽ và nhận xét biểu đồ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUIZ TRẮC NGHIỆM (3 BÀI) ==================== -->
+    <section id="tab-quiz" class="hidden fade-up">
+      <!-- Start Screen -->
+      <div id="quiz-start" class="glass rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-fuchsia-400/20 border border-fuchsia-300/30 text-fuchsia-200 text-xs font-bold">
+          🎯 Phong cách Kahoot / Quizizz • Giữ nguyên văn 100% câu hỏi &amp; đáp án
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-3 mb-2">Quiz Trắc nghiệm (3 bài riêng biệt)</h2>
+        <p class="text-violet-200 text-sm max-w-xl mx-auto mb-6">
+          Chọn chơi riêng <strong>Bài 11</strong>, <strong>Bài 12</strong>, <strong>Bài 13</strong> hoặc chơi <strong>Tất cả (43 câu)</strong>. Điểm thưởng theo tốc độ trả lời và chuỗi đúng liên tiếp (streak 🔥).
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl mx-auto mb-6" id="quiz-filter-btns">
+          <button type="button" data-qfilter="all" class="qfilter-btn rounded-2xl p-4 border-2 border-amber-400 bg-amber-400/20 font-black text-white transition">
+            Tất cả (43 câu)
+            <span class="block text-xs font-semibold text-violet-200 mt-1">Bài 11 + 12 + 13</span>
+          </button>
+          <button type="button" data-qfilter="11" class="qfilter-btn rounded-2xl p-4 border-2 border-white/20 bg-white/5 font-black text-white hover:bg-white/10 transition">
+            Bài 11
+            <span class="block text-xs font-semibold text-violet-200 mt-1">13 câu nguyên văn</span>
+          </button>
+          <button type="button" data-qfilter="12" class="qfilter-btn rounded-2xl p-4 border-2 border-white/20 bg-white/5 font-black text-white hover:bg-white/10 transition">
+            Bài 12
+            <span class="block text-xs font-semibold text-violet-200 mt-1">15 câu nguyên văn</span>
+          </button>
+          <button type="button" data-qfilter="13" class="qfilter-btn rounded-2xl p-4 border-2 border-white/20 bg-white/5 font-black text-white hover:bg-white/10 transition">
+            Bài 13 (ASEAN)
+            <span class="block text-xs font-semibold text-violet-200 mt-1">15 câu bám sát đề cương</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm font-bold cursor-pointer">
+            <input type="checkbox" id="timer-enabled" checked class="w-4 h-4 accent-amber-400" />
+            <span>⏱️ Đồng hồ 20 giây / câu</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm font-bold cursor-pointer">
+            <input type="checkbox" id="shuffle-enabled" class="w-4 h-4 accent-amber-400" />
+            <span>🔀 Trộn ngẫu nhiên câu hỏi</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm font-bold cursor-pointer">
+            <input type="checkbox" id="sound-enabled" checked class="w-4 h-4 accent-amber-400" />
+            <span>🔊 Âm thanh phản hồi</span>
+          </label>
+        </div>
+
+        <button type="button" id="btn-start-quiz" class="px-9 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-black text-lg shadow-xl hover:brightness-110 active:translate-y-0.5 transition">
+          🚀 Bắt đầu chơi ngay
+        </button>
+      </div>
+
+      <!-- Playing Screen -->
+      <div id="quiz-play" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hud-counter" class="px-3 py-1.5 rounded-xl bg-white/15 font-extrabold text-xs sm:text-sm">Câu 1/43</span>
+            <span id="hud-section" class="px-3 py-1.5 rounded-xl bg-violet-500/30 border border-violet-300/30 font-extrabold text-xs sm:text-sm">Bài 11</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hud-streak" class="px-3 py-1.5 rounded-xl bg-orange-500/25 border border-orange-300/40 text-orange-200 font-extrabold text-xs sm:text-sm">🔥 0</span>
+            <span id="hud-score" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 font-extrabold text-xs sm:text-sm">⭐ 0</span>
+            <button type="button" id="btn-pause-timer" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-extrabold text-xs sm:text-sm transition">
+              ⏸ Tạm dừng
+            </button>
+            <span id="hud-timer" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 font-black text-xs sm:text-sm min-w-[68px] text-center">⏱ 20s</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="h-2.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-400 to-cyan-400 transition-all duration-300" style="width: 4%"></div>
+          </div>
+          <div id="timer-bar-wrap" class="h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="timer-bar" class="h-full bg-emerald-400 transition-all duration-1000 linear" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-b-4 border-slate-300 text-center">
+          <h3 id="question-text" class="text-lg sm:text-2xl font-black leading-snug">Đang tải câu hỏi...</h3>
+        </div>
+
+        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
+
+        <div id="quiz-controls-bottom" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" id="btn-quit-quiz" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold">
+            ← Thoát về chọn bộ đề
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-peek-theory" class="px-4 py-2.5 rounded-xl bg-violet-500/30 hover:bg-violet-500/45 border border-violet-300/30 text-xs sm:text-sm font-bold">
+              📖 Xem lý thuyết liên quan
+            </button>
+            <button type="button" id="btn-skip-q" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold">
+              ⏭️ Bỏ qua
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback box -->
+        <div id="feedback-box" class="hidden rounded-2xl p-5 border shadow-xl fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="feedback-title" class="text-lg font-black"></div>
+              <p id="feedback-exp" class="text-sm text-white/95 leading-relaxed"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" id="btn-feedback-theory" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold">
+                📖 Xem lý thuyết liên quan
+              </button>
+              <button type="button" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-200 font-black text-sm transition">
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="quiz-result" class="hidden glass rounded-3xl p-6 sm:p-8 text-center shadow-2xl fade-up">
+        <div id="res-emoji" class="text-6xl mb-2">🏆</div>
+        <h2 id="res-title" class="text-2xl sm:text-3xl font-black">Hoàn thành!</h2>
+        <p id="res-sub" class="text-violet-200 text-sm mt-1"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <div class="text-xs uppercase font-bold text-violet-200">Tổng điểm</div>
+            <div id="res-score" class="text-2xl font-black text-amber-300 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <div class="text-xs uppercase font-bold text-violet-200">Đúng / Sai</div>
+            <div id="res-cw" class="text-2xl font-black text-emerald-300 mt-1">0/0</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <div class="text-xs uppercase font-bold text-violet-200">Chính xác</div>
+            <div id="res-acc" class="text-2xl font-black text-sky-300 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <div class="text-xs uppercase font-bold text-violet-200">Streak cao nhất</div>
+            <div id="res-streak" class="text-2xl font-black text-orange-300 mt-1">🔥 0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button type="button" id="btn-replay" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-black shadow-lg">
+            🔄 Chơi lại
+          </button>
+          <button type="button" id="btn-retry-wrong" class="hidden px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black shadow-lg">
+            🎯 Chỉ làm lại câu sai
+          </button>
+          <button type="button" id="btn-toggle-review" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold">
+            📋 Xem lại tất cả câu
+          </button>
+        </div>
+
+        <div id="review-list" class="hidden mt-6 space-y-3 text-left max-h-[480px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐÚNG / SAI (5 CÂU – 20 Ý) ==================== -->
+    <section id="tab-tf" class="hidden fade-up space-y-5">
+      <div class="glass rounded-3xl p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-black text-white">✅ Trắc nghiệm Đúng / Sai (5 câu – 20 ý)</h2>
+            <p class="text-xs sm:text-sm text-violet-200 mt-1">Phủ đủ Bài 11, Bài 12 và Bài 13. Chọn Đúng hoặc Sai cho từng ý a, b, c, d.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="tf-score-badge" class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 font-black text-sm">
+              Điểm: 0 / 20 ý
+            </span>
+            <button type="button" id="btn-reset-tf" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold">
+              🔄 Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div id="tf-container" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẢ LỜI NGẮN (8 CÂU) ==================== -->
+    <section id="tab-short" class="hidden fade-up space-y-5">
+      <div class="glass rounded-3xl p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-black text-white">✍️ Trả lời ngắn (8 câu)</h2>
+            <p class="text-xs sm:text-sm text-violet-200 mt-1">Tự động chấm điểm linh hoạt, không phân biệt hoa/thường. Nhập số liệu hoặc tên chính xác từ đề cương.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="short-score-badge" class="px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-300/40 text-sky-200 font-black text-sm">
+              Đúng: 0 / 8 câu
+            </span>
+            <button type="button" id="btn-reset-short" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold">
+              🔄 Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div id="short-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: LÝ THUYẾT ĐẦY ĐỦ ==================== -->
+    <section id="tab-theory" class="hidden fade-up">
+      <div class="bg-slate-50 text-slate-900 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-black text-indigo-950">📖 Lý thuyết đầy đủ (Bài 11, 12, 13)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Trình bày chi tiết kèm bảng biểu đối chiếu giống đề cương in sẵn.</p>
+          </div>
+        </div>
+
+        <div class="sticky top-2 z-20 bg-slate-50/95 backdrop-blur rounded-2xl p-3 border border-slate-200 flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
+          <input id="theory-search" type="search" placeholder="🔍 Tìm từ khóa: Tôn-lê Sáp, thiếc, AFTA, 28/7/1995, RCEP, 668,4..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-violet-600" />
+          <div class="flex flex-wrap gap-1.5" id="theory-filters">
+            <button type="button" data-tfilter="all" class="tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-violet-900 text-white border border-violet-900">Tất cả</button>
+            <button type="button" data-tfilter="11" class="tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">Bài 11</button>
+            <button type="button" data-tfilter="12" class="tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">Bài 12</button>
+            <button type="button" data-tfilter="13" class="tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">Bài 13</button>
+          </div>
+        </div>
+
+        <div id="theory-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER THEORY DRAWER -->
+  <div id="theory-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-xl bg-slate-50 text-slate-900 h-full overflow-y-auto p-5 shadow-2xl">
+      <div class="sticky top-0 bg-slate-50 pb-3 mb-4 border-b border-slate-200 flex items-center justify-between gap-2 z-10">
+        <strong class="text-base font-black text-indigo-950">📖 Lý thuyết liên quan</strong>
+        <div class="flex items-center gap-2">
+          <button type="button" id="drawer-open-full" class="px-3 py-1.5 rounded-lg bg-violet-100 text-violet-900 text-xs font-bold hover:bg-violet-200">
+            Mở tab đầy đủ
+          </button>
+          <button type="button" id="drawer-close" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
+            ✕ Đóng
+          </button>
+        </div>
+      </div>
+      <div id="drawer-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. ÂM THANH PHẢN HỒI NHẸ NHÀNG (WEB AUDIO API)
+       ===================================================================== */
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      const enabledEl = document.getElementById('sound-enabled');
+      if (enabledEl && !enabledEl.checked) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) { /* Bỏ qua nếu trình duyệt chặn audio */ }
+    }
+
+    /* =====================================================================
+       1. DỮ LIỆU QUIZ TRẮC NGHIỆM (3 BÀI: 13 + 15 + 15 = 43 CÂU)
+       ===================================================================== */
+    const QUIZ_QUESTIONS = [
+      // --- BÀI 11 – LUYỆN TẬP (13 CÂU NGUYÊN VĂN) ---
+      {
+        id: '11-1', group: '11', label: 'Bài 11 • Câu 1', theoryId: 'b11-tu-nhien',
+        question: 'Đặc điểm tự nhiên của Đông Nam Á lục địa là có',
+        options: [
+          'nhiều dãy núi hướng tây bắc - đông nam.',
+          'nhiều đồi, núi và núi lửa; ít đồng bằng.',
+          'đồng bằng với đất từ dung nham núi lửa.',
+          'khí hậu nhiệt đới gió mùa và xích đạo.'
+        ],
+        correct: 0,
+        explanation: 'Đông Nam Á lục địa có địa hình bị chia cắt mạnh bởi các dãy núi chạy theo hướng tây bắc – đông nam hoặc bắc – nam.'
+      },
+      {
+        id: '11-2', group: '11', label: 'Bài 11 • Câu 2', theoryId: 'b11-tu-nhien',
+        question: 'Đặc điểm tự nhiên của Đông Nam Á biển đảo là có',
+        options: [
+          'địa hình bị chia cắt mạnh bởi các dãy núi.',
+          'hướng các dãy núi chủ yếu tây bắc - đông nam.',
+          'các đồng bằng phù sa do sông lớn bồi đắp nên.',
+          'nhiều quần đảo và hàng vạn đảo lớn, nhỏ.'
+        ],
+        correct: 3,
+        explanation: 'Đông Nam Á hải đảo gồm nhiều quần đảo và hàng vạn đảo lớn, nhỏ; địa hình chủ yếu là núi trẻ với nhiều núi lửa.'
+      },
+      {
+        id: '11-3', group: '11', label: 'Bài 11 • Câu 3', theoryId: 'b11-tu-nhien',
+        question: 'Đông Nam Á lục địa chủ yếu có khí hậu',
+        options: [
+          'nhiệt đới gió mùa, cận xích đạo.',
+          'cận xích đạo, xích đạo.',
+          'xích đạo, nhiệt đới gió mùa.',
+          'nhiệt đới gió mùa, ôn đới.'
+        ],
+        correct: 0,
+        explanation: 'Đông Nam Á lục địa chủ yếu có kiểu khí hậu nhiệt đới gió mùa và cận xích đạo.'
+      },
+      {
+        id: '11-4', group: '11', label: 'Bài 11 • Câu 4', theoryId: 'b11-tu-nhien',
+        question: 'Đông Nam Á có diện tích rừng xích đạo lớn, do',
+        options: [
+          'nằm trong vành đai sinh khoáng.',
+          'hầu hết các nước đều giáp biển.',
+          'có nhiệt lượng dồi dào, độ ẩm lớn.',
+          'nhiệt độ trung bình cao quanh năm.'
+        ],
+        correct: 2,
+        explanation: 'Khí hậu nhiệt đới ẩm với nhiệt lượng dồi dào và độ ẩm lớn giúp phát triển diện tích rừng mưa nhiệt đới/xích đạo rộng lớn.'
+      },
+      {
+        id: '11-5', group: '11', label: 'Bài 11 • Câu 5', theoryId: 'b11-tu-nhien',
+        question: 'Điều kiện thuận lợi để nhiều nước ở Đông Nam Á lục địa phát triển mạnh thủy điện là có',
+        options: [
+          'nhiều hệ thống sông lớn, nhiều nước.',
+          'nhiều sông lớn chảy ở miền núi dốc.',
+          'sông chảy qua nhiều miền địa hình.',
+          'sông theo hướng tây bắc - đông nam.'
+        ],
+        correct: 1,
+        explanation: 'Thủy điện cần lưu lượng nước lớn kết hợp độ dốc cao (nhiều sông lớn chảy ở miền núi dốc).'
+      },
+      {
+        id: '11-6', group: '11', label: 'Bài 11 • Câu 6', theoryId: 'b11-tu-nhien',
+        question: 'Đông Nam Á lục địa có nhiều đồng bằng phù sa màu mỡ là do',
+        options: [
+          'các sông lớn bồi đắp nhiều phù sa.',
+          'trầm tích biển tạo bồi lấp các đứt gãy.',
+          'dung nham núi lửa từ nơi cao xuống.',
+          'xâm thực vùng núi, bồi đắp vùng trũng.'
+        ],
+        correct: 0,
+        explanation: 'Các hệ thống sông lớn (sông Hồng, Mê Nam, Xa-lu-en, I-ra-oa-đi...) bồi đắp nên các đồng bằng châu thổ màu mỡ.'
+      },
+      {
+        id: '11-7', group: '11', label: 'Bài 11 • Câu 7', theoryId: 'b11-vi-tri',
+        question: 'Đông Nam Á có khoáng sản đa dạng, do vị trí địa lí nằm ở',
+        options: [
+          'phía đông nam lục địa Á - Âu, giáp với biển lớn.',
+          'nơi tiếp giáp giữa đất liền và đại dương.',
+          'nơi nối lục địa Á - Âu và lục địa Ô-xtrây-li-a.',
+          'trong vành đai sinh khoáng Thái Bình Dương.'
+        ],
+        correct: 3,
+        explanation: 'Đông Nam Á nằm ở nơi giao thoa giữa các vành đai sinh khoáng (vành đai sinh khoáng Thái Bình Dương) nên khoáng sản rất đa dạng.'
+      },
+      {
+        id: '11-8', group: '11', label: 'Bài 11 • Câu 8', theoryId: 'b11-dan-cu',
+        question: 'Dân số Đông Nam Á hiện nay có đặc điểm là',
+        options: [
+          'quy mô lớn, gia tăng có xu hướng giảm.',
+          'tỉ suất gia tăng tự nhiên ngày càng tăng.',
+          'dân số đông, người già trong dân số nhiều.',
+          'tỉ lệ người di cư đến hàng năm rất lớn.'
+        ],
+        correct: 0,
+        explanation: 'Quy mô dân số lớn (668,4 triệu người năm 2020), tỉ lệ gia tăng dân số có xu hướng giảm nhưng vẫn còn ở mức cao.'
+      },
+      {
+        id: '11-9', group: '11', label: 'Bài 11 • Câu 9', theoryId: 'b11-dan-cu',
+        question: 'Ở nhiều nước Đông Nam Á, việc làm là một vấn đề còn gay gắt, nguyên nhân chủ yếu do',
+        options: [
+          'quy mô dân số lớn, kinh tế còn phát triển chưa cao.',
+          'kinh tế chậm phát triển, gia tăng tự nhiên còn cao.',
+          'gia tăng dân số cao, giáo dục đào tạo còn hạn chế.',
+          'giáo dục đào tạo còn hạn chế, người lao động nhiều.'
+        ],
+        correct: 0,
+        explanation: 'Dân số đông tạo nguồn lao động lớn trong khi trình độ phát triển kinh tế nhiều nước chưa cao nên áp lực việc làm gay gắt.'
+      },
+      {
+        id: '11-10', group: '11', label: 'Bài 11 • Câu 10', theoryId: 'b11-dan-cu',
+        question: 'Thuận lợi của dân số đông của Đông Nam Á là',
+        options: [
+          'nguồn lao động dồi dào, thị trường tiêu thụ rộng.',
+          'thị trường tiêu thụ rộng, dễ xuất khẩu lao động.',
+          'dễ xuất khẩu lao động, phát triển việc đào tạo.',
+          'phát triển đào tạo, tạo ra được nhiều việc làm.'
+        ],
+        correct: 0,
+        explanation: 'Dân số đông mang lại nguồn lao động dồi dào giá rẻ và thị trường tiêu thụ hàng hóa rộng lớn.'
+      },
+      {
+        id: '11-11', group: '11', label: 'Bài 11 • Câu 11', theoryId: 'b11-dan-cu',
+        question: 'Trở ngại về dân cư đối với phát triển kinh tế - xã hội ở nhiều nước Đông Nam Á là',
+        options: [
+          'dân số đông, gia tăng còn nhanh.',
+          'dân số đông, gia tăng rất chậm.',
+          'dân số không đông, gia tăng nhanh.',
+          'dân số không đông, gia tăng chậm.'
+        ],
+        correct: 0,
+        explanation: 'Quy mô dân số đông và tốc độ gia tăng còn nhanh gây áp lực lên việc làm, y tế, giáo dục và môi trường.'
+      },
+      {
+        id: '11-12', group: '11', label: 'Bài 11 • Câu 12', theoryId: 'b11-dan-cu',
+        question: 'Ở Đông Nam Á, các nước có đông dân cư theo Phật giáo là',
+        options: [
+          'Lào, Cam-pu-chia, Mi-an-ma, Thái Lan, Ma-lai-xi-a.',
+          'Lào, Cam-pu-chia, Mi-an-ma, Thái Lan, Việt Nam.',
+          'Lào, Cam-pu-chia, Mi-an-ma, Thái Lan, Bru-nây.',
+          'Lào, Cam-pu-chia, Mi-an-ma, Thái Lan, Xin-ga-po.'
+        ],
+        correct: 1,
+        explanation: 'Nhóm quốc gia có đông dân cư theo Phật giáo gồm Lào, Cam-pu-chia, Mi-an-ma, Thái Lan và Việt Nam.'
+      },
+      {
+        id: '11-13', group: '11', label: 'Bài 11 • Câu 13', theoryId: 'b11-dan-cu',
+        question: 'Phát biểu nào sau đây không đúng với tình hình xã hội của Đông Nam Á?',
+        options: [
+          'Là nơi tập trung nhiều dân tộc có phong tục tập quán, tín ngưỡng riêng.',
+          'Là khu vực có tình hình chính trị khá ổn định so với nhiều khu vực khác.',
+          'Mức sống của người dân giữa các nước vẫn còn sự chênh lệch khá nhiều.',
+          'Là khu vực tập trung nhiều tôn giáo, Hồi giáo có ở tất cả các quốc gia.'
+        ],
+        correct: 3,
+        explanation: 'Đông Nam Á có nhiều tôn giáo lớn, nhưng Hồi giáo KHÔNG có mặt ở tất cả các quốc gia.'
+      },
+
+      // --- BÀI 12 – KINH TẾ KHU VỰC ĐÔNG NAM Á (15 CÂU NGUYÊN VĂN) ---
+      {
+        id: '12-1', group: '12', label: 'Bài 12 • Câu 1', theoryId: 'b12-kinh-te',
+        question: 'Cơ cấu kinh tế ở các nước Đông Nam Á hiện nay có sự chuyển dịch rõ rệt theo hướng',
+        options: [
+          'công nghiệp - xây dựng tăng; nông, lâm, ngư nghiệp giảm; dịch vụ biến động.',
+          'công nghiệp - xây dựng tăng; nông, lâm, ngư nghiệp giảm, dịch vụ giảm.',
+          'nông, lâm, ngư nghiệp tăng; công nghiệp - xây dựng giảm, dịch vụ tăng.',
+          'nông, lâm, ngư nghiệp tăng; công nghiệp - xây dựng tăng; dịch vụ biến động.'
+        ],
+        correct: 0,
+        explanation: 'Chuyển dịch theo hướng công nghiệp hóa: tỉ trọng công nghiệp – xây dựng tăng, nông – lâm – ngư nghiệp giảm.'
+      },
+      {
+        id: '12-2', group: '12', label: 'Bài 12 • Câu 2', theoryId: 'b12-nong-lam-thuy',
+        question: 'Ngành chiếm tỉ trọng lớn về giá trị sản xuất trong cơ cấu nông nghiệp ở nhiều các nước Đông Nam Á là',
+        options: ['trồng trọt.', 'chăn nuôi.', 'dịch vụ.', 'thủy sản.'],
+        correct: 0,
+        explanation: 'Trồng trọt là ngành chính trong sản xuất nông nghiệp ở Đông Nam Á với cơ cấu cây trồng đa dạng.'
+      },
+      {
+        id: '12-3', group: '12', label: 'Bài 12 • Câu 3', theoryId: 'b12-nong-lam-thuy',
+        question: 'Nhiều nước Đông Nam Á có trồng cây lương thực là ngành chính trong nông nghiệp do',
+        options: ['quy mô dân số lớn.', 'điều kiện thuận lợi.', 'nhu cầu xuất khẩu.', 'nhu cầu nguyên liệu.'],
+        correct: 0,
+        explanation: 'Quy mô dân số lớn tạo nhu cầu lương thực rất cao để đảm bảo an ninh lương thực.'
+      },
+      {
+        id: '12-4', group: '12', label: 'Bài 12 • Câu 4', theoryId: 'b12-nong-lam-thuy',
+        question: 'Điều kiện thuận lợi chủ yếu nhất ở Đông Nam Á để trồng cây lúa nước là',
+        options: [
+          'nền nhiệt quanh năm cao, nhiều nước, độ ẩm dồi dào; đất phù sa.',
+          'có hai mùa mưa, khô; đủ nước tưới tiêu, nền nhiệt cao; đất feralit.',
+          'có một mùa đông lạnh; nền nhiệt cao, đủ nước tưới tiêu; đất phù sa.',
+          'nền nhiệt quanh năm cao; đất feralit có diện tích rộng, đủ nước tưới.'
+        ],
+        correct: 0,
+        explanation: 'Cây lúa nước ưa nền nhiệt cao quanh năm, nhiều nước, độ ẩm dồi dào và đất phù sa màu mỡ.'
+      },
+      {
+        id: '12-5', group: '12', label: 'Bài 12 • Câu 5', theoryId: 'b12-nong-lam-thuy',
+        question: 'Các nước ở Đông Nam Á xuất khẩu gạo đứng vào hàng đầu thế giới là',
+        options: ['Việt Nam, In-đô-nê-xi-a.', 'In-đô-nê-xi-a, Thái Lan.', 'Thái Lan, Việt Nam.', 'Việt Nam, Cam-pu-chia.'],
+        correct: 2,
+        explanation: 'Thái Lan và Việt Nam là hai nước xuất khẩu gạo hàng đầu thế giới của khu vực.'
+      },
+      {
+        id: '12-6', group: '12', label: 'Bài 12 • Câu 6', theoryId: 'b12-nong-lam-thuy',
+        question: 'Điều kiện thuận lợi ở Đông Nam Á để trồng cây công nghiệp lâu năm là',
+        options: [
+          'đất feralit rộng, có đất đỏ badan màu mỡ; khí hậu nhiệt đới, xích đạo.',
+          'đất feralit rộng, có đất nâu đỏ đá vôi màu mỡ; khí hậu cận nhiệt đới.',
+          'đất phù sa màu mỡ, diện tích rộng; khí hậu nhiệt đới, cận xích đạo.',
+          'đất phù sa màu mỡ, diện tích rộng; trong năm có một mùa đông lạnh.'
+        ],
+        correct: 0,
+        explanation: 'Cây công nghiệp lâu năm (cao su, cà phê, hồ tiêu, cọ dầu) thích hợp đất feralit, đất đỏ badan và khí hậu nhiệt đới, xích đạo.'
+      },
+      {
+        id: '12-7', group: '12', label: 'Bài 12 • Câu 7', theoryId: 'b12-nong-lam-thuy',
+        question: 'Nhiều nước ở Đông Nam Á hiện nay phát triển mạnh cây công nghiệp lâu năm, chủ yếu do có',
+        options: [
+          'đất đỏ badan màu mỡ, rộng lớn.',
+          'khí hậu nhiệt đới, cận xích đạo.',
+          'lao động đông, có kinh nghiệm.',
+          'thị trường ngoài nước mở rộng.'
+        ],
+        correct: 3,
+        explanation: 'Sản phẩm cây công nghiệp của Đông Nam Á chủ yếu để xuất khẩu nên thị trường ngoài nước mở rộng là động lực chính.'
+      },
+      {
+        id: '12-8', group: '12', label: 'Bài 12 • Câu 8', theoryId: 'b12-nong-lam-thuy',
+        question: 'Phát biểu nào sau đây không đúng về cây trồng ở Đông Nam Á?',
+        options: [
+          'Lúa nước là cây lương thực truyền thống và quan trọng.',
+          'Cây công nghiệp lâu năm hiện nay được phát triển mạnh.',
+          'Cây ăn quả được trồng ở hầu hết các nước trong khu vực.',
+          'Các đồng bằng là nơi phân bố cây công nghiệp lâu năm.'
+        ],
+        correct: 3,
+        explanation: 'Cây công nghiệp lâu năm chủ yếu phân bố ở miền đồi núi (đất feralit, đất badan), không phải ở các đồng bằng.'
+      },
+      {
+        id: '12-9', group: '12', label: 'Bài 12 • Câu 9', theoryId: 'b12-nong-lam-thuy',
+        question: 'Chăn nuôi gia súc ở Đông Nam Á vẫn chưa trở thành ngành chính, chủ yếu do',
+        options: [
+          'truyền thống sản xuất lương thực cho số dân số lớn.',
+          'nguồn thức ăn cho gia súc gặp rất nhiều khó khăn.',
+          'lao động nông nghiệp hầu hết dành cho trồng trọt.',
+          'cơ sở vật chất kĩ thuật và dịch vụ thú y còn hạn chế.'
+        ],
+        correct: 0,
+        explanation: 'Vì truyền thống tập trung sản xuất lương thực (lúa gạo) để đáp ứng nhu cầu của quy mô dân số lớn.'
+      },
+      {
+        id: '12-10', group: '12', label: 'Bài 12 • Câu 10', theoryId: 'b12-nong-lam-thuy',
+        question: 'Điều kiện thuận lợi để phát triển đánh bắt hải sản ở nhiều nước Đông Nam Á là',
+        options: [
+          'vùng biển rộng, đường bờ biển dài.',
+          'đường bờ biển dài; nhiều vũng, vịnh.',
+          'vùng biển rộng, nhiều ngư trường lớn.',
+          'nhiều ngư trường lớn, nhiều quần đảo.'
+        ],
+        correct: 2,
+        explanation: 'Vùng biển rộng lớn và nhiều ngư trường lớn giàu hải sản là điều kiện thuận lợi chủ yếu cho đánh bắt.'
+      },
+      {
+        id: '12-11', group: '12', label: 'Bài 12 • Câu 11', theoryId: 'b12-nong-lam-thuy',
+        question: 'Nhiều nước ở Đông Nam Á hiện nay phát triển mạnh đánh bắt xa bờ, chủ yếu nhằm',
+        options: [
+          'tăng sản lượng và bảo vệ nguồn lợi thủy sản ven bờ.',
+          'tăng sản lượng và bảo vệ tài nguyên ở thềm lục địa.',
+          'tăng sản lượng cá, tôm và mở rộng thêm vùng biển.',
+          'tăng sản lượng cá và bảo vệ sinh vật biển ở các đảo.'
+        ],
+        correct: 0,
+        explanation: 'Đánh bắt xa bờ giúp tăng sản lượng thủy sản và giảm áp lực khai thác, bảo vệ nguồn lợi ven bờ.'
+      },
+      {
+        id: '12-12', group: '12', label: 'Bài 12 • Câu 12', theoryId: 'b12-nong-lam-thuy',
+        question: 'Khó khăn lớn nhất về tự nhiên làm gián đoạn thời gian đánh bắt trong năm ở vùng biển phía bắc Biển Đông là',
+        options: ['động đất.', 'sóng thần.', 'gió bão.', 'gió mùa.'],
+        correct: 2,
+        explanation: 'Gió bão xuất hiện thường xuyên ở phía bắc Biển Đông làm gián đoạn hoạt động đánh bắt hải sản.'
+      },
+      {
+        id: '12-13', group: '12', label: 'Bài 12 • Câu 13', theoryId: 'b12-cong-nghiep',
+        question: 'Một số ngành công nghiệp đã trở thành thế mạnh của các nước Đông Nam Á là',
+        options: [
+          'sản xuất và lắp ráp ô tô, xe máy, thiết bị điện tử.',
+          'sản xuất và lắp ráp ô tô, máy kéo, thiết bị điện tử.',
+          'sản xuất và lắp ráp ô tô, thiết bị điện tử, đóng tàu.',
+          'sản xuất và lắp ráp ô tô, xe máy, chế biến thực phẩm.'
+        ],
+        correct: 0,
+        explanation: 'Sản xuất và lắp ráp ô tô, xe máy, thiết bị điện tử là thế mạnh nổi bật của nhiều nước Đông Nam Á.'
+      },
+      {
+        id: '12-14', group: '12', label: 'Bài 12 • Câu 14', theoryId: 'b12-cong-nghiep',
+        question: 'Một số sản phẩm công nghiệp của các nước Đông Nam Á đã có được sức cạnh tranh trên thị trường thế giới chủ yếu là nhờ vào việc',
+        options: [
+          'liên doanh với các hãng nổi tiếng ở nước ngoài.',
+          'tăng cường công nhân có trình độ kĩ thuật cao.',
+          'đầu tư vốn để đổi mới nhiều máy móc, thiết bị.',
+          'liên kết và hợp tác sản xuất giữa các nước.'
+        ],
+        correct: 0,
+        explanation: 'Liên doanh với các hãng nổi tiếng ở nước ngoài giúp tiếp nhận vốn, công nghệ và nâng cao sức cạnh tranh.'
+      },
+      {
+        id: '12-15', group: '12', label: 'Bài 12 • Câu 15', theoryId: 'b12-cong-nghiep',
+        question: 'Sản phẩm của những ngành công nghiệp nào sau đây ở các nước Đông Nam Á được xuất khẩu nhiều?',
+        options: [
+          'Khai thác than, dệt may, giày da, tiểu thủ công nghiệp, luyện kim đen.',
+          'Khai thác than, dệt may, giày da, tiểu thủ công nghiệp, luyện kim màu.',
+          'Khai thác than, dệt may, giày da, tiểu thủ công nghiệp, vật liệu xây dựng.',
+          'Khai thác than, dệt may, giày da, tiểu thủ công nghiệp, chế biến thực phẩm.'
+        ],
+        correct: 3,
+        explanation: 'Các sản phẩm xuất khẩu nhiều gồm khai thác than, dệt may, giày da, tiểu thủ công nghiệp và chế biến thực phẩm.'
+      },
+
+      // --- BÀI 13 – HIỆP HỘI CÁC NƯỚC ĐÔNG NAM Á (ASEAN) (15 CÂU BÁM SÁT LÝ THUYẾT) ---
+      {
+        id: '13-1', group: '13', label: 'Bài 13 • Câu 1', theoryId: 'b13-tong-quan',
+        question: 'Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập vào ngày, tháng, năm nào và tại đâu?',
+        options: [
+          '8/8/1967 tại Băng Cốc (Thái Lan).',
+          '28/7/1995 tại Hà Nội (Việt Nam).',
+          '8/8/1967 tại Gia-các-ta (In-đô-nê-xi-a).',
+          '1/1/2015 tại Ma-ni-la (Phi-líp-pin).'
+        ],
+        correct: 0,
+        explanation: 'ASEAN được thành lập ngày 8-8-1967 tại Băng Cốc (Thái Lan) với 5 quốc gia thành viên ban đầu.'
+      },
+      {
+        id: '13-2', group: '13', label: 'Bài 13 • Câu 2', theoryId: 'b13-tong-quan',
+        question: 'Năm quốc gia thành viên ban đầu sáng lập ASEAN gồm:',
+        options: [
+          'In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.',
+          'Việt Nam, Lào, Cam-pu-chia, Mi-an-ma và Thái Lan.',
+          'In-đô-nê-xi-a, Ma-lai-xi-a, Bru-nây, Xin-ga-po và Việt Nam.',
+          'Thái Lan, Xin-ga-po, Phi-líp-pin, Bru-nây và Đông Ti-mo.'
+        ],
+        correct: 0,
+        explanation: '5 quốc gia sáng lập ban đầu là In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.'
+      },
+      {
+        id: '13-3', group: '13', label: 'Bài 13 • Câu 3', theoryId: 'b13-tong-quan',
+        question: 'Nguyên tắc chủ đạo và phương thức hoạt động của ASEAN là gì?',
+        options: [
+          'Không can thiệp vào công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận.',
+          'Biểu quyết theo đa số tuyệt đối và can thiệp khi có bất đồng.',
+          'Mỗi nước giữ quyền phủ quyết tuyệt đối đối với chính sách kinh tế của nước khác.',
+          'Chỉ hợp tác quân sự và an ninh, không hợp tác kinh tế.'
+        ],
+        correct: 0,
+        explanation: 'Nguyên tắc chủ đạo: không can thiệp công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận.'
+      },
+      {
+        id: '13-4', group: '13', label: 'Bài 13 • Câu 4', theoryId: 'b13-tong-quan',
+        question: 'Khẩu hiệu hướng đến của ASEAN theo Hiến chương là:',
+        options: [
+          '“Một Tầm nhìn, Một Bản sắc, Một Cộng đồng”.',
+          '“Đoàn kết, Hợp tác, Cùng phát triển”.',
+          '“Hòa bình, Thịnh vượng, Không biên giới”.',
+          '“Một Khu vực, Một Đồng tiền, Một Thị trường”.'
+        ],
+        correct: 0,
+        explanation: 'Hiến chương ASEAN hướng đến “Một Tầm nhìn, Một Bản sắc, Một Cộng đồng”.'
+      },
+      {
+        id: '13-5', group: '13', label: 'Bài 13 • Câu 5', theoryId: 'b13-tong-quan',
+        question: 'Cơ quan hoạch định chính sách cao nhất của ASEAN, tổ chức hai lần một năm là:',
+        options: [
+          'Cấp cao ASEAN.',
+          'Hội đồng Điều phối ASEAN.',
+          'Các Hội đồng Cộng đồng ASEAN.',
+          'Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN.'
+        ],
+        correct: 0,
+        explanation: 'Cấp cao ASEAN hoạch định chính sách, được tổ chức hai lần một năm và có thể triệu tập khi cần thiết.'
+      },
+      {
+        id: '13-6', group: '13', label: 'Bài 13 • Câu 6', theoryId: 'b13-hop-tac',
+        question: 'Khu vực thương mại tự do ASEAN (AFTA) được thành lập vào năm nào?',
+        options: ['1992.', '2009.', '2015.', '1967.'],
+        correct: 0,
+        explanation: 'AFTA thành lập năm 1992 nhằm xóa bỏ các hàng rào thuế quan và tăng cường giao lưu kinh tế.'
+      },
+      {
+        id: '13-7', group: '13', label: 'Bài 13 • Câu 7', theoryId: 'b13-hop-tac',
+        question: 'Hiệp định Thương mại hàng hóa ASEAN (ATIGA) và Cộng đồng Kinh tế ASEAN (AEC) lần lượt được thành lập năm:',
+        options: ['2009 và 2015.', '1992 và 2009.', '1995 và 2015.', '2010 và 2020.'],
+        correct: 0,
+        explanation: 'ATIGA thành lập năm 2009; Cộng đồng Kinh tế ASEAN (AEC) thành lập năm 2015.'
+      },
+      {
+        id: '13-8', group: '13', label: 'Bài 13 • Câu 8', theoryId: 'b13-hop-tac',
+        question: 'Thách thức lớn về kinh tế mà ASEAN hiện nay vẫn đang phải đối mặt là:',
+        options: [
+          'Trình độ phát triển còn chênh lệch, liên kết kinh tế chưa cao.',
+          'Tốc độ tăng trưởng kinh tế luôn âm trong nhiều thập kỉ.',
+          'Không có bất kì hiệp định thương mại nào trong khu vực.',
+          'Mọi quốc gia đều thiếu nguồn lao động trầm trọng.'
+        ],
+        correct: 0,
+        explanation: 'Bảng Thành tựu và Thách thức (trang 10): trình độ phát triển còn chênh lệch, liên kết kinh tế chưa cao.'
+      },
+      {
+        id: '13-9', group: '13', label: 'Bài 13 • Câu 9', theoryId: 'b13-viet-nam',
+        question: 'Việt Nam chính thức gia nhập ASEAN vào ngày, tháng, năm nào?',
+        options: ['28/7/1995.', '8/8/1967.', '1/1/2015.', '2/9/1995.'],
+        correct: 0,
+        explanation: 'Ngày 28-7-1995, Việt Nam chính thức gia nhập ASEAN.'
+      },
+      {
+        id: '13-10', group: '13', label: 'Bài 13 • Câu 10', theoryId: 'b13-viet-nam',
+        question: 'Đóng góp nổi bật của Việt Nam trong việc mở rộng thành viên ASEAN là:',
+        options: [
+          'Vai trò trong việc kết nạp Lào, Mi-an-ma và Cam-pu-chia vào ASEAN.',
+          'Thay thế hoàn toàn vai trò của 5 nước sáng lập ban đầu.',
+          'Chỉ tham gia các hoạt động thể thao như SEA Games.',
+          'Rút khỏi các hiệp định thương mại nội khối để phát triển riêng.'
+        ],
+        correct: 0,
+        explanation: 'Việt Nam là thành viên tích cực, có vai trò trong việc kết nạp Lào, Mi-an-ma và Cam-pu-chia vào ASEAN.'
+      },
+      {
+        id: '13-11', group: '13', label: 'Bài 13 • Câu 11', theoryId: 'b13-tong-quan',
+        question: 'Đến năm 2021, số lượng quốc gia thành viên ASEAN là bao nhiêu trên tổng số 11 quốc gia khu vực, và Cộng đồng ASEAN được thành lập năm nào?',
+        options: [
+          '10/11 quốc gia; Cộng đồng ASEAN thành lập năm 2015.',
+          '11/11 quốc gia; Cộng đồng ASEAN thành lập năm 1995.',
+          '9/11 quốc gia; Cộng đồng ASEAN thành lập năm 2020.',
+          '8/11 quốc gia; Cộng đồng ASEAN thành lập năm 2009.'
+        ],
+        correct: 0,
+        explanation: 'Đề cương Bài 13 mục I: Đến năm 2021, 10/11 quốc gia trong khu vực là thành viên ASEAN; năm 2015, Cộng đồng ASEAN được thành lập.'
+      },
+      {
+        id: '13-12', group: '13', label: 'Bài 13 • Câu 12', theoryId: 'b13-tong-quan',
+        question: 'Cơ quan nào của ASEAN có nhiệm vụ chuẩn bị các cuộc họp Cấp cao, điều phối thực hiện thỏa thuận và theo dõi tổng thể hoạt động?',
+        options: [
+          'Hội đồng Điều phối ASEAN.',
+          'Các Hội đồng Cộng đồng ASEAN.',
+          'Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN.',
+          'Cấp cao ASEAN.'
+        ],
+        correct: 0,
+        explanation: 'Hội đồng Điều phối ASEAN chuẩn bị các cuộc họp Cấp cao, điều phối thực hiện thỏa thuận và xem xét, theo dõi tổng thể hoạt động.'
+      },
+      {
+        id: '13-13', group: '13', label: 'Bài 13 • Câu 13', theoryId: 'b13-tong-quan',
+        question: 'Chức năng chính của Các Hội đồng Cộng đồng ASEAN và Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN là gì?',
+        options: [
+          'Đảm bảo thực hiện quyết định của Cấp cao, điều phối lĩnh vực phụ trách và tăng cường hợp tác chuyên ngành.',
+          'Thay thế Cấp cao ASEAN trong việc ban hành Hiến chương và tuyên bố chung.',
+          'Chỉ quản lí quỹ tài chính Xanh và các khu kinh tế đặc biệt (SEZ).',
+          'Giải quyết tranh chấp lãnh thổ bằng biện pháp cưỡng chế quân sự.'
+        ],
+        correct: 0,
+        explanation: 'Các Hội đồng Cộng đồng đảm bảo thực hiện quyết định liên quan Hội nghị Cấp cao; cơ quan chuyên ngành thực hiện thỏa thuận và hỗ trợ xây dựng Cộng đồng ASEAN.'
+      },
+      {
+        id: '13-14', group: '13', label: 'Bài 13 • Câu 14', theoryId: 'b13-hop-tac',
+        question: 'Trong hợp tác kinh tế, văn hóa và y tế của ASEAN, nội dung nào sau đây đúng theo đề cương?',
+        options: [
+          'Các khu kinh tế đặc biệt (SEZ) phát huy lợi thế biên giới; hợp tác RCEP, Kho dự phòng vật tư y tế khẩn cấp (2020) và SEA Games.',
+          'SEZ xóa bỏ toàn bộ biên giới hành chính; ASEAN không có hợp tác văn hóa hay y tế.',
+          'Hiệp định RCEP chỉ áp dụng cho thương mại nội bộ Việt Nam – Lào.',
+          'Kho dự phòng vật tư y tế khẩn cấp được thành lập năm 1967 cùng lúc với ASEAN.'
+        ],
+        correct: 0,
+        explanation: 'Đề cương nêu SEZ phát huy lợi thế thương mại biên giới; hợp tác RCEP, Kho dự phòng vật tư y tế khẩn cấp (2020), SEA Games, ASEAN Para Games.'
+      },
+      {
+        id: '13-15', group: '13', label: 'Bài 13 • Câu 15', theoryId: 'b13-viet-nam',
+        question: 'Việt Nam tham gia hợp tác ASEAN qua các cơ chế và lĩnh vực nào sau đây?',
+        options: [
+          'Hội nghị (ASCC, ADMM...), hiệp ước/tuyên bố (RCEP, ATIGA, DOC...), diễn đàn, dự án (Mạng lưới Điện ASEAN) và văn hóa – thể thao.',
+          'Chỉ tham gia các hội nghị Bộ trưởng Quốc phòng, không tham gia kinh tế hay văn hóa.',
+          'Chỉ tham gia Mạng lưới Điện ASEAN và không kí kết tuyên bố chung nào.',
+          'Chỉ tham gia các hoạt động song phương với Thái Lan.'
+        ],
+        correct: 0,
+        explanation: 'Việt Nam tham gia hợp tác ở tất cả các lĩnh vực thông qua hội nghị, hiệp ước/tuyên bố, diễn đàn, dự án/chương trình và hoạt động văn hóa, thể thao.'
+      }
+    ];
+
+    /* =====================================================================
+       2. PHẦN 2: ĐÚNG / SAI (ĐÚNG 5 CÂU – 20 Ý)
+       ===================================================================== */
+    const TF_QUESTIONS = [
+      {
+        id: 'tf-1',
+        title: 'Câu 1 (Bài 11 – Tự nhiên): Cho thông tin về vị trí địa lí, phạm vi lãnh thổ và điều kiện tự nhiên Đông Nam Á',
+        statements: [
+          { id: 'a', text: 'a) Đông Nam Á gồm 11 quốc gia với diện tích khoảng 4,5 triệu km², chia thành hai khu vực là lục địa và hải đảo.', answer: true, exp: 'Đúng theo bảng Phạm vi lãnh thổ (trang 1 đề cương).' },
+          { id: 'b', text: 'b) Địa hình Đông Nam Á lục địa bị chia cắt mạnh bởi các dãy núi chạy theo hướng tây bắc – đông nam hoặc bắc – nam.', answer: true, exp: 'Đúng theo mục II.1. Địa hình và đất (trang 1 đề cương).' },
+          { id: 'c', text: 'c) Hồ Tôn-lê Sáp (Cam-pu-chia) là hồ nước ngọt tự nhiên lớn nhất khu vực Đông Nam Á.', answer: true, exp: 'Đúng theo mục II.3. Sông, hồ (trang 2 đề cương).' },
+          { id: 'd', text: 'd) Khoáng sản Đông Nam Á nghèo nàn, hầu như không có thiếc, dầu mỏ hay than đá.', answer: false, exp: 'Sai. Khoáng sản rất đa dạng, nhiều loại trữ lượng lớn như thiếc (đứng đầu thế giới), than đá, sắt, bô-xít, dầu mỏ, khí tự nhiên...' }
+        ]
+      },
+      {
+        id: 'tf-2',
+        title: 'Câu 2 (Bài 11 – Dân cư & Xã hội): Cho thông tin về dân cư và xã hội Đông Nam Á',
+        statements: [
+          { id: 'a', text: 'a) Năm 2020, quy mô dân số Đông Nam Á khoảng 668,4 triệu người, chiếm khoảng 8% dân số thế giới.', answer: true, exp: 'Đúng theo mục III.1. Dân cư (trang 3 đề cương).' },
+          { id: 'b', text: 'b) Mật độ dân số Đông Nam Á năm 2020 là 148 người/km², cao so với trung bình thế giới và phân bố không đều.', answer: true, exp: 'Đúng theo mục III.1. Dân cư (trang 3 đề cương).' },
+          { id: 'c', text: 'c) Năm 2020, tỉ lệ dân thành thị là 49% và cơ cấu dân số trẻ nhưng đang có xu hướng già hóa.', answer: true, exp: 'Đúng theo mục III.1. Dân cư (trang 3 đề cương).' },
+          { id: 'd', text: 'd) Đông Nam Á chỉ có duy nhất một tôn giáo là Phật giáo và mức sống giữa các nước hoàn toàn đồng đều.', answer: false, exp: 'Sai. Khu vực có nhiều tôn giáo lớn (Thiên Chúa giáo, Phật giáo, Hồi giáo, Ấn Độ giáo...) và mức sống còn chênh lệch nhiều.' }
+        ]
+      },
+      {
+        id: 'tf-3',
+        title: 'Câu 3 (Bài 12 – Kinh tế chung & Nông - Lâm - Ngư nghiệp): Cho thông tin về kinh tế và nông nghiệp Đông Nam Á',
+        statements: [
+          { id: 'a', text: 'a) Giai đoạn 2000 – 2020, quy mô GDP của Đông Nam Á tăng liên tục và chiếm khoảng 3,6% GDP toàn cầu (năm 2020).', answer: true, exp: 'Đúng theo mục IV. Tình hình phát triển kinh tế (trang 4 đề cương).' },
+          { id: 'b', text: 'b) Cơ cấu kinh tế đang chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa.', answer: true, exp: 'Đúng theo mục IV. Tình hình phát triển kinh tế (trang 4 đề cương).' },
+          { id: 'c', text: 'c) Lâm nghiệp Đông Nam Á hiện nay đang hướng tới tăng mạnh khai thác gỗ rừng tự nhiên và thu hẹp rừng trồng.', answer: false, exp: 'Sai. Lâm nghiệp đang hướng tới GIẢM khai thác gỗ rừng tự nhiên, TĂNG diện tích và sản lượng gỗ rừng trồng, bảo vệ vườn quốc gia.' },
+          { id: 'd', text: 'd) Ngành thủy sản Đông Nam Á chiếm khoảng 25% tổng sản lượng thủy sản toàn cầu (năm 2020).', answer: true, exp: 'Đúng theo mục V.1.c. Thủy sản (trang 5 đề cương).' }
+        ]
+      },
+      {
+        id: 'tf-4',
+        title: 'Câu 4 (Bài 12 – Công nghiệp & Dịch vụ): Cho thông tin về công nghiệp và dịch vụ Đông Nam Á',
+        statements: [
+          { id: 'a', text: 'a) Cơ khí chế tạo được coi là động lực chính thúc đẩy tăng trưởng kinh tế và tăng khả năng cạnh tranh của khu vực.', answer: true, exp: 'Đúng theo mục V.2. Công nghiệp (trang 6 đề cương).' },
+          { id: 'b', text: 'b) Công nghiệp điện tử – tin học là ngành mũi nhọn của Xin-ga-po, Ma-lai-xi-a, Thái Lan, Phi-líp-pin, In-đô-nê-xi-a...', answer: true, exp: 'Đúng theo mục V.2. Công nghiệp (trang 6 đề cương).' },
+          { id: 'c', text: 'c) Hoạt động thương mại Đông Nam Á giảm mạnh từ 630 tỉ USD (2010) xuống còn 500 tỉ USD (2020).', answer: false, exp: 'Sai. Đề cương ghi: thương mại không ngừng phát triển, TĂNG từ 500 tỉ USD (2010) lên 630 tỉ USD (2020).' },
+          { id: 'd', text: 'd) Giao thông vận tải đường bộ được đầu tư, hiện đại hóa mạnh mẽ; đường sắt khá phổ biến ở Đông Nam Á lục địa.', answer: true, exp: 'Đúng theo mục V.3.b. Giao thông vận tải (trang 7 đề cương).' }
+        ]
+      },
+      {
+        id: 'tf-5',
+        title: 'Câu 5 (Bài 13 – ASEAN & Việt Nam): Cho thông tin về Hiệp hội các quốc gia Đông Nam Á (ASEAN)',
+        statements: [
+          { id: 'a', text: 'a) ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với 5 quốc gia thành viên ban đầu.', answer: true, exp: 'Đúng: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.' },
+          { id: 'b', text: 'b) Nguyên tắc chủ đạo của ASEAN là không can thiệp vào công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận.', answer: true, exp: 'Đúng theo mục I.2. Cơ chế hoạt động (trang 9 đề cương).' },
+          { id: 'c', text: 'c) AFTA thành lập năm 1992, ATIGA thành lập năm 2009 và AEC thành lập năm 2015.', answer: true, exp: 'Đúng theo bảng Hợp tác kinh tế nội khối (trang 9 đề cương).' },
+          { id: 'd', text: 'd) Việt Nam chính thức gia nhập ASEAN ngày 28/7/1995 nhưng chỉ tham gia duy nhất lĩnh vực thể thao.', answer: false, exp: 'Sai. Việt Nam tham gia hợp tác ở TẤT CẢ các lĩnh vực và là một trong những thành viên tích cực nhất.' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. PHẦN 3: TRẢ LỜI NGẮN (ĐÚNG 8 CÂU)
+       ===================================================================== */
+    const SHORT_QUESTIONS = [
+      {
+        id: 's-1',
+        question: 'Câu 1: Khu vực Đông Nam Á gồm bao nhiêu quốc gia?',
+        answers: ['11', '11 quốc gia'],
+        display: '11',
+        explanation: 'Đề cương Bài 11 mục I: Phạm vi lãnh thổ gồm 11 quốc gia.'
+      },
+      {
+        id: 's-2',
+        question: 'Câu 2: Diện tích khu vực Đông Nam Á khoảng bao nhiêu triệu km²?',
+        answers: ['4,5', '4.5', '4,5 triệu km2', '4.5 triệu km2', '4,5 triệu km²'],
+        display: '4,5',
+        explanation: 'Đề cương Bài 11 mục I: Diện tích khoảng 4,5 triệu km².'
+      },
+      {
+        id: 's-3',
+        question: 'Câu 3: Hồ nước ngọt tự nhiên lớn nhất khu vực Đông Nam Á là hồ nào?',
+        answers: ['tôn-lê sáp', 'tôn lê sáp', 'ton-le sap', 'tonle sap', 'hồ tôn-lê sáp', 'hồ tôn lê sáp'],
+        display: 'Tôn-lê Sáp',
+        explanation: 'Đề cương Bài 11 mục II.3: Hồ Tôn-lê Sáp (Cam-pu-chia) là hồ nước ngọt lớn nhất khu vực.'
+      },
+      {
+        id: 's-4',
+        question: 'Câu 4: Năm 2020, quy mô dân số Đông Nam Á là bao nhiêu triệu người?',
+        answers: ['668,4', '668.4', '668,4 triệu', '668,4 triệu người'],
+        display: '668,4',
+        explanation: 'Đề cương Bài 11 mục III.1: Quy mô dân số lớn: 668,4 triệu người (năm 2020).'
+      },
+      {
+        id: 's-5',
+        question: 'Câu 5: Năm 2020, mật độ dân số của Đông Nam Á là bao nhiêu người/km²?',
+        answers: ['148', '148 người/km2', '148 người/km²'],
+        display: '148',
+        explanation: 'Đề cương Bài 11 mục III.1: Mật độ dân số cao so với trung bình thế giới: 148 người/km² (năm 2020).'
+      },
+      {
+        id: 's-6',
+        question: 'Câu 6: Năm 2020, quy mô GDP Đông Nam Á chiếm khoảng bao nhiêu % GDP toàn cầu?',
+        answers: ['3,6', '3.6', '3,6%', '3.6%'],
+        display: '3,6',
+        explanation: 'Đề cương Bài 12 mục IV: Quy mô GDP chiếm khoảng 3,6% GDP toàn cầu (năm 2020).'
+      },
+      {
+        id: 's-7',
+        question: 'Câu 7: ASEAN được thành lập vào năm nào?',
+        answers: ['1967', 'năm 1967'],
+        display: '1967',
+        explanation: 'Đề cương Bài 13 mục I: ASEAN được thành lập ngày 8-8-1967 tại Băng Cốc (Thái Lan).'
+      },
+      {
+        id: 's-8',
+        question: 'Câu 8: Việt Nam chính thức gia nhập ASEAN vào ngày tháng năm nào?',
+        answers: ['28/7/1995', '28/07/1995', '28-7-1995', '28-07-1995'],
+        display: '28/7/1995',
+        explanation: 'Đề cương Bài 13 mục IV.1: Ngày 28-7-1995, Việt Nam chính thức gia nhập ASEAN.'
+      }
+    ];
+
+    /* =====================================================================
+       4. DỮ LIỆU LÝ THUYẾT ĐẦY ĐỦ (CÓ BẢNG BIỂU GIỐNG ĐỀ CƯƠNG)
+       ===================================================================== */
+    const THEORY_DATA = [
+      {
+        id: 'b11-vi-tri', lesson: '11', tag: 'Bài 11 • I',
+        title: 'I. Phạm vi lãnh thổ và vị trí địa lí Đông Nam Á',
+        html: `
+          <table class="theory-table">
+            <thead><tr><th style="width:26%">Tiêu chí</th><th>Nội dung</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Phạm vi lãnh thổ</strong></td><td>- Gồm 11 quốc gia.<br>- Diện tích: Khoảng 4,5 triệu km².<br>- Gồm 2 khu vực: Đông Nam Á lục địa và Đông Nam Á hải đảo.</td></tr>
+              <tr><td><strong>Vị trí địa lí</strong></td><td>- Nằm ở phía đông nam của châu Á.<br>- Tọa độ: từ 28°B đến 10°N và từ 92°Đ đến 152°Đ.<br>- Tiếp giáp: Phía bắc giáp Đông Á; Phía tây giáp Nam Á và vịnh Ben-gan; Phía đông giáp Thái Bình Dương; Phía nam giáp Ô-xtrây-li-a và Ấn Độ Dương.<br>- Là cầu nối giữa lục địa Á-Âu với lục địa Ô-xtrây-li-a; giao thoa các luồng sinh vật và vành đai sinh khoáng; nhiều tuyến đường biển quốc tế; vị trí địa - chính trị quan trọng.</td></tr>
+              <tr><td><strong>Ảnh hưởng</strong></td><td><strong>* Thuận lợi:</strong> Đa dạng địa hình, khí hậu, sinh vật, khoáng sản; thuận lợi phát triển kinh tế biển; tạo năng động kinh tế, đa dạng văn hóa.<br><strong>* Khó khăn:</strong> Có nhiều thiên tai; là nơi cạnh tranh ảnh hưởng giữa các cường quốc trên thế giới.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 'b11-tu-nhien', lesson: '11', tag: 'Bài 11 • II',
+        title: 'II. Điều kiện tự nhiên và tài nguyên thiên nhiên',
+        html: `
+          <table class="theory-table">
+            <thead><tr><th style="width:24%">Thành phần</th><th style="width:42%">Đặc điểm</th><th>Ảnh hưởng đến KT – XH</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Địa hình &amp; đất</strong></td><td><strong>Lục địa:</strong> Núi hướng TB-ĐN hoặc B-N; đồng bằng châu thổ (sông Hồng, Mê Nam, Xa-lu-en, I-ra-oa-đi...); đất feralit &amp; phù sa.<br><strong>Hải đảo:</strong> Núi trẻ nhiều núi lửa; đồng bằng nhỏ hẹp ven biển (lớn ở Ca-li-man-tan, Xu-ma-tra, Niu Ghi-nê); đất màu mỡ.</td><td><strong>Thuận lợi:</strong> Nông nghiệp đa dạng, du lịch, GTVT, nuôi trồng thủy sản.<br><strong>Khó khăn:</strong> Địa hình chia cắt, khó giao lưu kinh tế; chịu nhiều thiên tai.</td></tr>
+              <tr><td><strong>2. Khí hậu</strong></td><td>Chủ yếu xích đạo và nhiệt đới (21–27°C, ẩm &gt;80%, mưa 1.000–2.000 mm). Lục địa: nhiệt đới gió mùa; Hải đảo: nhiệt đới gió mùa, xích đạo, cận xích đạo; núi cao phân hóa theo đai.</td><td>Thuận lợi nông nghiệp nhiệt đới, du lịch, cư trú. Khó khăn: bão, áp thấp, lũ lụt, biến đổi khí hậu &amp; nước biển dâng.</td></tr>
+              <tr><td><strong>3. Sông, hồ</strong></td><td>Lục địa: mạng lưới dày đặc (Mê Công, I-ra-oa-đi, sông Hồng, Mê Nam), nước theo mùa. Hải đảo: sông ngắn, nhiều nước. Hồ lớn nhất: <strong>Tôn-lê Sáp</strong> (Cam-pu-chia); ngoài ra In-lê, Mê-ra, Tô-ba.</td><td>Cung cấp nước, thủy sản, thủy điện, du lịch, điều tiết dòng chảy. Khó khăn: sông dốc, lũ lụt.</td></tr>
+              <tr><td><strong>4. Sinh vật</strong></td><td>Đa dạng sinh học bậc nhất thế giới. Hai hệ sinh thái chính: rừng mưa nhiệt đới &amp; rừng nhiệt đới gió mùa. Nhiều gỗ quý (lim, nghiến, táu), dược liệu.</td><td>Cung cấp nguyên liệu chế biến và xuất khẩu gỗ. Vấn đề cấp bách: khai thác quá mức.</td></tr>
+              <tr><td><strong>5. Khoáng sản</strong></td><td>Đa dạng, nhiều loại trữ lượng lớn: <strong>thiếc (đứng đầu thế giới)</strong>, than đá, sắt, bô-xít, dầu mỏ, khí tự nhiên...</td><td>Nguyên, nhiên liệu cho nhiệt điện, luyện kim, hóa dầu, xuất khẩu. Khó khăn: ô nhiễm, nguy cơ cạn kiệt.</td></tr>
+              <tr><td><strong>6. Biển</strong></td><td>Vùng biển rộng lớn thuộc Ấn Độ Dương &amp; Thái Bình Dương; giàu hải sản, khoáng sản, nhiều bãi biển đẹp, vịnh biển.</td><td>Phát triển kinh tế biển (trừ Lào). Khó khăn: khai thác quá mức, ô nhiễm biển.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 'b11-dan-cu', lesson: '11', tag: 'Bài 11 • III',
+        title: 'III. Dân cư và xã hội Đông Nam Á',
+        html: `
+          <table class="theory-table">
+            <thead><tr><th style="width:24%">Nội dung</th><th>Đặc điểm</th><th>Ảnh hưởng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dân cư</strong></td><td>- Quy mô lớn: <strong>668,4 triệu người</strong> (~8% thế giới, 2020).<br>- Tỉ lệ gia tăng: có xu hướng giảm nhưng còn cao.<br>- Cơ cấu: giới tính cân bằng; dân số trẻ nhưng đang già hóa.<br>- Mật độ cao: <strong>148 người/km²</strong> (2020), phân bố không đều.<br>- Đô thị hóa: chưa cao (<strong>49%</strong> năm 2020) nhưng tăng nhanh (siêu đô thị: Ma-ni-la, Gia-các-ta, Băng Cốc).</td><td><strong>Thuận lợi:</strong> Lao động dồi dào giá rẻ, thị trường rộng, đa dạng văn hóa.<br><strong>Khó khăn:</strong> Việc làm, an sinh, y tế, phân bố chưa hợp lí, nhà ở &amp; môi trường đô thị.</td></tr>
+              <tr><td><strong>Xã hội</strong></td><td>- Lịch sử lâu đời, nhiều nét tương đồng văn hóa.<br>- Nhiều tôn giáo lớn: Thiên Chúa giáo, Phật giáo, Hồi giáo, Ấn Độ giáo...<br>- Chất lượng cuộc sống nâng lên nhưng còn chênh lệch.<br>- Chính trị – xã hội tương đối ổn định.</td><td>Thuận lợi phát triển du lịch, thu hút đầu tư, hợp tác. Khó khăn: bảo tồn giá trị truyền thống, khoảng cách phát triển.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 'b12-kinh-te', lesson: '12', tag: 'Bài 12 • IV',
+        title: 'IV. Tình hình phát triển kinh tế Đông Nam Á',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li>Quy mô GDP tăng liên tục giai đoạn 2000 – 2020 nhưng còn nhỏ (chiếm khoảng <strong>3,6% GDP toàn cầu</strong> năm 2020).</li>
+            <li>Khu vực phát triển năng động bậc nhất thế giới, tốc độ tăng trưởng cao hơn trung bình thế giới.</li>
+            <li>Cơ cấu kinh tế chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa (một số nước chú trọng kinh tế tri thức).</li>
+            <li>Còn chênh lệch lớn về trình độ phát triển và đối mặt thách thức toàn cầu hóa.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'b12-nong-lam-thuy', lesson: '12', tag: 'Bài 12 • V.1',
+        title: 'V.1. Nông nghiệp, lâm nghiệp và thủy sản',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li><strong>Trồng trọt (ngành chính):</strong> Lúa gạo (cây lương thực truyền thống), cây công nghiệp (cao su, cọ dầu, cà phê, hồ tiêu...), cây ăn quả đa dạng xuất khẩu.</li>
+            <li><strong>Chăn nuôi:</strong> Trâu, bò, lợn, gia cầm; đang được chú trọng phát triển.</li>
+            <li><strong>Lâm nghiệp:</strong> Hướng tới giảm khai thác gỗ rừng tự nhiên, tăng diện tích và sản lượng gỗ rừng trồng, bảo vệ vườn quốc gia.</li>
+            <li><strong>Thủy sản:</strong> Chiếm khoảng <strong>25% tổng sản lượng toàn cầu (2020)</strong>; sản phẩm xuất khẩu chủ lực: tôm, cá ngừ đại dương, cá da trơn... Các nước lớn: In-đô-nê-xi-a, Thái Lan, Phi-líp-pin, Việt Nam, Ma-lai-xi-a.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'b12-cong-nghiep', lesson: '12', tag: 'Bài 12 • V.2',
+        title: 'V.2. Công nghiệp Đông Nam Á',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li>Trung tâm công nghiệp lớn: <strong>Băng Cốc</strong> (Thái Lan), <strong>Gia-các-ta</strong> (In-đô-nê-xi-a), <strong>TP. Hồ Chí Minh</strong> (Việt Nam).</li>
+            <li><strong>Cơ khí chế tạo:</strong> Động lực tăng trưởng; thế mạnh của Thái Lan, In-đô-nê-xi-a, Xin-ga-po và Việt Nam.</li>
+            <li><strong>Điện tử – tin học:</strong> Ngành mũi nhọn của Xin-ga-po, Ma-lai-xi-a, Thái Lan, Phi-líp-pin, In-đô-nê-xi-a...</li>
+            <li><strong>Chế biến thực phẩm &amp; hàng tiêu dùng:</strong> Phân bố ở hầu hết các nước.</li>
+            <li><strong>Khai thác khoáng sản:</strong> Than (In-đô-nê-xi-a, Việt Nam), dầu mỏ/khí tự nhiên (In-đô-nê-xi-a, Ma-lai-xi-a, Thái Lan, Bru-nây, Việt Nam), quặng kim loại (Thái Lan, Ma-lai-xi-a, In-đô-nê-xi-a).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'b12-dich-vu', lesson: '12', tag: 'Bài 12 • V.3',
+        title: 'V.3. Dịch vụ (Thương mại, GTVT, Tài chính, Du lịch)',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li><strong>Thương mại:</strong> Tăng từ 500 tỉ USD (2010) lên <strong>630 tỉ USD (2020)</strong>. Đối tác lớn nhất: <strong>Trung Quốc, Hoa Kỳ, Hàn Quốc</strong>. Hầu hết các nước xuất siêu.</li>
+            <li><strong>Giao thông vận tải:</strong> Hiện đại hóa đường bộ, đường biển, hàng không; đường sắt phổ biến ở ĐNA lục địa.</li>
+            <li><strong>Tài chính – ngân hàng:</strong> Trung tâm lớn: Xin-ga-po, Cu-a-la Lăm-pơ, Băng Cốc, Gia-các-ta, TP. Hồ Chí Minh.</li>
+            <li><strong>Du lịch:</strong> Điểm nổi tiếng: đền Ăng-co Vát (Cam-pu-chia), vịnh Hạ Long (Việt Nam), Ba-li (In-đô-nê-xi-a), Ba-gan (Mi-an-ma), Cu-a-la Lăm-pơ, Băng Cốc.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'b13-tong-quan', lesson: '13', tag: 'Bài 13 • I',
+        title: 'I. Mục tiêu và cơ chế hoạt động của ASEAN',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 mb-3">
+            <li>Thành lập ngày <strong>8/8/1967</strong> tại Băng Cốc (Thái Lan) với 5 nước: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po, Thái Lan. Đến 2021 có 10/11 quốc gia là thành viên. Năm 2015 thành lập Cộng đồng ASEAN.</li>
+            <li>Nguyên tắc chủ đạo: <strong>không can thiệp vào công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận</strong>.</li>
+            <li>Khẩu hiệu: <em>“Một Tầm nhìn, Một Bản sắc, Một Cộng đồng”</em>.</li>
+          </ul>
+          <table class="theory-table">
+            <thead><tr><th style="width:30%">Cơ quan</th><th>Chức năng, nhiệm vụ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cấp cao ASEAN</strong></td><td>Hoạch định chính sách; họp 2 lần/năm và khi cần thiết.</td></tr>
+              <tr><td><strong>Hội đồng Điều phối ASEAN</strong></td><td>Chuẩn bị họp Cấp cao, điều phối thực hiện thoả thuận, theo dõi tổng thể hoạt động.</td></tr>
+              <tr><td><strong>Các Hội đồng Cộng đồng ASEAN</strong></td><td>Đảm bảo thực hiện quyết định của Cấp cao, điều phối lĩnh vực phụ trách.</td></tr>
+              <tr><td><strong>Cơ quan chuyên ngành cấp Bộ trưởng</strong></td><td>Thực hiện thoả thuận/quyết định trong phạm vi phụ trách, hỗ trợ xây dựng Cộng đồng.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 'b13-hop-tac', lesson: '13', tag: 'Bài 13 • II & III',
+        title: 'II. Hợp tác, Thành tựu và Thách thức của ASEAN',
+        html: `
+          <table class="theory-table mb-3">
+            <thead><tr><th>Tên tổ chức</th><th>Năm thành lập</th><th>Mục tiêu, vai trò</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AFTA</strong> (Khu vực thương mại tự do)</td><td>1992</td><td>Xóa bỏ hàng rào thuế quan, tăng cường giao lưu kinh tế.</td></tr>
+              <tr><td><strong>ATIGA</strong> (Hiệp định Thương mại hàng hóa)</td><td>2009</td><td>Tăng cường cam kết về nền thương mại khu vực mở và hội nhập.</td></tr>
+              <tr><td><strong>AEC</strong> (Cộng đồng Kinh tế ASEAN)</td><td>2015</td><td>Tăng cường liên kết kinh tế.</td></tr>
+              <tr><td><strong>SEZ</strong> (Các khu kinh tế đặc biệt)</td><td>—</td><td>Phát huy lợi thế thương mại biên giới.</td></tr>
+            </tbody>
+          </table>
+          <p class="text-sm text-slate-700"><strong>Thành tựu:</strong> Kinh tế năng động, hội nhập sâu (RCEP); đời sống &amp; chỉ số phát triển con người cải thiện; môi trường hòa bình, ổn định.<br><strong>Thách thức:</strong> Chênh lệch trình độ phát triển, liên kết kinh tế chưa cao; đói nghèo, tôn giáo – dân tộc, ô nhiễm; diễn biến phức tạp trên Biển Đông.</p>
+        `
+      },
+      {
+        id: 'b13-viet-nam', lesson: '13', tag: 'Bài 13 • IV',
+        title: 'IV. Sự hợp tác và vai trò của Việt Nam trong ASEAN',
+        html: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+            <li>Ngày <strong>28/7/1995</strong>, Việt Nam chính thức gia nhập ASEAN và tham gia hợp tác ở tất cả các lĩnh vực (hội nghị, hiệp ước/tuyên bố như RCEP/ATIGA/DOC, diễn đàn, dự án, văn hóa – thể thao).</li>
+            <li>Vai trò: Là một trong những thành viên tích cực nhất; có nhiều sáng kiến thúc đẩy liên kết nội/ngoại khối; vai trò kết nạp Lào, Mi-an-ma, Cam-pu-chia; thúc đẩy kí kết các Tuyên bố, thể chế.</li>
+          </ul>
+        `
+      }
+    ];
+
+    /* =====================================================================
+       5. ĐIỀU HƯỚNG TAB
+       ===================================================================== */
+    const $ = (id) => document.getElementById(id);
+
+    function switchTab(tabName) {
+      ['home', 'quiz', 'tf', 'short', 'theory'].forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md'
+          : 'tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-violet-100 hover:bg-white/10';
+      });
+      if (tabName === 'theory') renderTheory();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    /* =====================================================================
+       6. LOGIC QUIZ (43 CÂU)
+       ===================================================================== */
+    const SHAPES = [
+      { label: 'A', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,3 22,20 2,20"/></svg>' },
+      { label: 'B', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 22,12 12,22 2,12"/></svg>' },
+      { label: 'C', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>' },
+      { label: 'D', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>' }
+    ];
+
+    let qFilter = 'all';
+    let activeQuestions = [];
+    let qIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let useTimer = true;
+    let timerPaused = false;
+    let timeLeft = 20;
+    let timerId = null;
+    let answered = false;
+    let qHistory = [];
+
+    document.querySelectorAll('.qfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qFilter = btn.dataset.qfilter;
+        document.querySelectorAll('.qfilter-btn').forEach(b => {
+          const isAct = b === btn;
+          b.className = isAct
+            ? 'qfilter-btn rounded-2xl p-4 border-2 border-amber-400 bg-amber-400/20 font-black text-white transition'
+            : 'qfilter-btn rounded-2xl p-4 border-2 border-white/20 bg-white/5 font-black text-white hover:bg-white/10 transition';
+        });
+      });
+    });
+
+    $('btn-start-quiz').addEventListener('click', () => {
+      useTimer = $('timer-enabled').checked;
+      let list = qFilter === 'all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.group === qFilter);
+      if ($('shuffle-enabled').checked) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+      startQuiz(list);
+    });
+
+    function startQuiz(list) {
+      activeQuestions = list;
+      qIdx = 0;
+      score = 0;
+      streak = 0;
+      maxStreak = 0;
+      qHistory = [];
+      timerPaused = false;
+
+      $('hud-score').textContent = '⭐ 0';
+      $('hud-streak').textContent = '🔥 0';
+      $('btn-pause-timer').textContent = '⏸ Tạm dừng';
+      $('btn-pause-timer').classList.toggle('hidden', !useTimer);
+      $('hud-timer').classList.toggle('hidden', !useTimer);
+      $('timer-bar-wrap').classList.toggle('hidden', !useTimer);
+
+      $('quiz-start').classList.add('hidden');
+      $('quiz-result').classList.add('hidden');
+      $('quiz-play').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(timerId);
+      answered = false;
+      timerPaused = false;
+      $('btn-pause-timer').textContent = '⏸ Tạm dừng';
+
+      const q = activeQuestions[qIdx];
+      const total = activeQuestions.length;
+
+      $('hud-counter').textContent = `Câu ${qIdx + 1}/${total}`;
+      $('hud-section').textContent = q.label;
+      $('progress-bar').style.width = `${((qIdx + 1) / total) * 100}%`;
+      $('question-text').textContent = q.question;
+
+      $('feedback-box').classList.add('hidden');
+      $('quiz-controls-bottom').classList.remove('hidden');
+
+      const grid = $('options-grid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `kahoot-btn kahoot-${idx} rounded-2xl p-4 sm:p-5 text-white font-extrabold text-left flex items-center gap-3.5 min-h-[82px]`;
+        btn.innerHTML = `
+          <span class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center shrink-0">${SHAPES[idx].svg}</span>
+          <span class="text-sm sm:text-base leading-snug"><strong>${SHAPES[idx].label}.</strong> ${opt}</span>
+        `;
+        btn.addEventListener('click', () => submitAnswer(idx));
+        grid.appendChild(btn);
+      });
+
+      if (useTimer) {
+        timeLeft = 20;
+        updateTimerUI();
+        timerId = setInterval(() => {
+          if (timerPaused || answered) return;
+          timeLeft -= 1;
+          updateTimerUI();
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            submitAnswer(-1);
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerUI() {
+      $('hud-timer').textContent = `⏱ ${timeLeft}s`;
+      $('timer-bar').style.width = `${Math.max(0, (timeLeft / 20) * 100)}%`;
+      $('timer-bar').style.backgroundColor = timeLeft > 10 ? '#34d399' : timeLeft > 5 ? '#fbbf24' : '#f43f5e';
+    }
+
+    $('btn-pause-timer').addEventListener('click', () => {
+      if (answered || !useTimer) return;
+      timerPaused = !timerPaused;
+      $('btn-pause-timer').textContent = timerPaused ? '▶ Tiếp tục' : '⏸ Tạm dừng';
+    });
+
+    function submitAnswer(chosenIdx) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+
+      const q = activeQuestions[qIdx];
+      const isCorrect = chosenIdx === q.correct;
+      const isTimeout = chosenIdx === -1;
+
+      const btns = $('options-grid').querySelectorAll('button');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add('ans-correct');
+        else if (idx === chosenIdx) btn.classList.add('ans-wrong');
+        else btn.classList.add('ans-dim');
+      });
+
+      let earned = 0;
+      if (isCorrect) {
+        playTone(true);
+        streak += 1;
+        if (streak > maxStreak) maxStreak = streak;
+        const speedBonus = useTimer ? Math.round((timeLeft / 20) * 500) : 300;
+        earned = 500 + speedBonus + Math.min(streak - 1, 5) * 100;
+        score += earned;
+      } else {
+        playTone(false);
+        streak = 0;
+      }
+
+      $('hud-score').textContent = `⭐ ${score.toLocaleString('vi-VN')}`;
+      $('hud-streak').textContent = `🔥 ${streak}`;
+      qHistory.push({ q, chosenIdx, isCorrect, earned });
+
+      $('quiz-controls-bottom').classList.add('hidden');
+      const box = $('feedback-box');
+      box.className = 'rounded-2xl p-5 border shadow-xl fade-up';
+
+      if (isCorrect) {
+        box.classList.add('bg-emerald-900/90', 'border-emerald-400');
+        $('feedback-title').textContent = `✅ Chính xác! (+${earned} điểm)`;
+      } else if (isTimeout) {
+        box.classList.add('bg-amber-900/90', 'border-amber-400');
+        $('feedback-title').textContent = `⏰ Hết giờ / Bỏ qua — Đáp án đúng: ${SHAPES[q.correct].label}`;
+      } else {
+        box.classList.add('bg-rose-900/90', 'border-rose-400');
+        $('feedback-title').textContent = `❌ Chưa đúng — Đáp án đúng: ${SHAPES[q.correct].label}`;
+      }
+
+      $('feedback-exp').textContent = `Giải thích: ${q.explanation}`;
+      $('btn-next-q').textContent = qIdx === activeQuestions.length - 1 ? 'Xem kết quả 🏆' : 'Câu tiếp theo →';
+    }
+
+    $('btn-next-q').addEventListener('click', () => {
+      if (qIdx < activeQuestions.length - 1) {
+        qIdx += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    $('btn-skip-q').addEventListener('click', () => submitAnswer(-1));
+    $('btn-quit-quiz').addEventListener('click', () => {
+      clearInterval(timerId);
+      $('quiz-play').classList.add('hidden');
+      $('quiz-start').classList.remove('hidden');
+    });
+
+    function showResults() {
+      $('quiz-play').classList.add('hidden');
+      $('quiz-result').classList.remove('hidden');
+      const total = qHistory.length;
+      const correctCount = qHistory.filter(h => h.isCorrect).length;
+      const acc = total ? Math.round((correctCount / total) * 100) : 0;
+
+      $('res-score').textContent = score.toLocaleString('vi-VN');
+      $('res-cw').textContent = `${correctCount}/${total - correctCount}`;
+      $('res-acc').textContent = `${acc}%`;
+      $('res-streak').textContent = `🔥 ${maxStreak}`;
+      $('res-emoji').textContent = acc >= 90 ? '👑' : acc >= 70 ? '🎉' : '📚';
+      $('res-title').textContent = acc >= 90 ? 'Xuất sắc!' : acc >= 70 ? 'Làm tốt lắm!' : 'Cố gắng thêm nhé!';
+      $('res-sub').textContent = `Bạn đã hoàn thành ${total} câu hỏi trắc nghiệm.`;
+
+      const wrongList = qHistory.filter(h => !h.isCorrect).map(h => h.q);
+      $('btn-retry-wrong').classList.toggle('hidden', wrongList.length === 0);
+      if (wrongList.length) $('btn-retry-wrong').textContent = `🎯 Chỉ làm lại câu sai (${wrongList.length})`;
+
+      $('review-list').innerHTML = qHistory.map(h => `
+        <div class="rounded-2xl bg-white/10 p-4 border border-white/15 text-sm">
+          <div class="font-extrabold">${h.isCorrect ? '✅' : '❌'} ${h.q.label}: ${h.q.question}</div>
+          <div class="text-xs text-violet-200 mt-1">
+            Bạn chọn: ${h.chosenIdx === -1 ? 'Bỏ qua / Hết giờ' : `${SHAPES[h.chosenIdx].label}. ${h.q.options[h.chosenIdx]}`}
+            ${!h.isCorrect ? ` • Đúng: <strong class="text-emerald-300">${SHAPES[h.q.correct].label}. ${h.q.options[h.q.correct]}</strong>` : ''}
+          </div>
+          <div class="text-xs text-slate-200 mt-1">💡 ${h.q.explanation}</div>
+        </div>
+      `).join('');
+    }
+
+    $('btn-replay').addEventListener('click', () => {
+      $('quiz-result').classList.add('hidden');
+      $('quiz-start').classList.remove('hidden');
+    });
+    $('btn-retry-wrong').addEventListener('click', () => {
+      const wrongList = qHistory.filter(h => !h.isCorrect).map(h => h.q);
+      if (wrongList.length) startQuiz(wrongList);
+    });
+    $('btn-toggle-review').addEventListener('click', () => {
+      $('review-list').classList.toggle('hidden');
+    });
+
+    /* =====================================================================
+       7. LOGIC ĐÚNG / SAI (5 CÂU – 20 Ý)
+       ===================================================================== */
+    let tfState = {};
+
+    function renderTF() {
+      const container = $('tf-container');
+      container.innerHTML = TF_QUESTIONS.map(q => `
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-3">
+          <h3 class="font-black text-amber-200 text-base sm:text-lg">${q.title}</h3>
+          <div class="space-y-2.5">
+            ${q.statements.map(s => {
+              const key = `${q.id}-${s.id}`;
+              const picked = tfState[key];
+              const isDone = picked !== undefined;
+              const isCorrect = picked === s.answer;
+              return `
+                <div class="rounded-xl bg-white/5 border ${isDone ? (isCorrect ? 'border-emerald-400/70' : 'border-rose-400/70') : 'border-white/10'} p-3.5">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p class="text-sm text-white leading-relaxed">${s.text}</p>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" onclick="pickTF('${q.id}','${s.id}',true)" ${isDone ? 'disabled' : ''} class="px-4 py-1.5 rounded-lg text-xs font-black transition ${picked === true ? (s.answer ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white') : 'bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30'}">Đúng</button>
+                      <button type="button" onclick="pickTF('${q.id}','${s.id}',false)" ${isDone ? 'disabled' : ''} class="px-4 py-1.5 rounded-lg text-xs font-black transition ${picked === false ? (!s.answer ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white') : 'bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 border border-rose-400/30'}">Sai</button>
+                    </div>
+                  </div>
+                  ${isDone ? `<div class="mt-2 text-xs font-semibold ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${s.answer ? 'Đúng' : 'Sai'}).`} ${s.exp}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      let correctCount = 0;
+      TF_QUESTIONS.forEach(q => q.statements.forEach(s => {
+        if (tfState[`${q.id}-${s.id}`] === s.answer) correctCount++;
+      }));
+      $('tf-score-badge').textContent = `Điểm: ${correctCount} / 20 ý`;
+    }
+
+    window.pickTF = function(qId, sId, val) {
+      const q = TF_QUESTIONS.find(x => x.id === qId);
+      const s = q ? q.statements.find(x => x.id === sId) : null;
+      if (s) playTone(val === s.answer);
+      tfState[`${qId}-${sId}`] = val;
+      renderTF();
+    };
+    $('btn-reset-tf').addEventListener('click', () => { tfState = {}; renderTF(); });
+
+    /* =====================================================================
+       8. LOGIC TRẢ LỜI NGẮN (8 CÂU)
+       ===================================================================== */
+    let shortState = {};
+
+    function renderShort() {
+      const container = $('short-container');
+      container.innerHTML = SHORT_QUESTIONS.map(q => {
+        const st = shortState[q.id];
+        return `
+          <div class="rounded-2xl bg-white/10 border ${st ? (st.ok ? 'border-emerald-400' : 'border-rose-400') : 'border-white/15'} p-5 space-y-3">
+            <p class="text-sm sm:text-base font-bold text-white leading-snug">${q.question}</p>
+            <div class="flex gap-2">
+              <input id="inp-${q.id}" type="text" value="${st ? st.val : ''}" ${st ? 'disabled' : ''} placeholder="Nhập đáp án..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm outline-none" />
+              <button type="button" onclick="checkShort('${q.id}')" ${st ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm transition disabled:opacity-50">
+                Kiểm tra
+              </button>
+            </div>
+            ${st ? `<div class="text-xs leading-relaxed ${st.ok ? 'text-emerald-300' : 'text-rose-300'} font-semibold">
+              ${st.ok ? '✅ Chính xác!' : `❌ Chưa đúng. Đáp án đúng: <span class="text-amber-200 font-black">${q.display}</span>.`} ${q.explanation}
+            </div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const okCount = Object.values(shortState).filter(x => x.ok).length;
+      $('short-score-badge').textContent = `Đúng: ${okCount} / 8 câu`;
+    }
+
+    window.checkShort = function(id) {
+      const q = SHORT_QUESTIONS.find(x => x.id === id);
+      const raw = $('inp-' + id).value.trim();
+      if (!raw) return;
+      const norm = raw.toLowerCase().replace(/\s+/g, ' ');
+      const ok = q.answers.some(a => a.toLowerCase() === norm);
+      playTone(ok);
+      shortState[id] = { val: raw, ok };
+      renderShort();
+    };
+    $('btn-reset-short').addEventListener('click', () => { shortState = {}; renderShort(); });
+
+    /* =====================================================================
+       9. LÝ THUYẾT ĐẦY ĐỦ + DRAWER
+       ===================================================================== */
+    let tFilter = 'all';
+    let tQuery = '';
+    let activeDrawerId = null;
+
+    function buildTheoryCard(t) {
+      return `
+        <article id="topic-${t.id}" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+            <h3 class="text-base sm:text-lg font-black text-indigo-950">${t.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-extrabold">${t.tag}</span>
+          </div>
+          <div class="overflow-x-auto">${t.html}</div>
+        </article>
+      `;
+    }
+
+    function renderTheory() {
+      const q = tQuery.trim().toLowerCase();
+      const filtered = THEORY_DATA.filter(t => {
+        const matchLesson = tFilter === 'all' || t.lesson === tFilter;
+        const matchText = !q || (t.title + ' ' + t.tag + ' ' + t.html).toLowerCase().includes(q);
+        return matchLesson && matchText;
+      });
+      $('theory-list').innerHTML = filtered.length
+        ? filtered.map(buildTheoryCard).join('')
+        : '<div class="text-center py-8 text-slate-500 font-semibold">Không tìm thấy mục lý thuyết phù hợp.</div>';
+    }
+
+    $('theory-search').addEventListener('input', (e) => { tQuery = e.target.value; renderTheory(); });
+    document.querySelectorAll('.tfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tFilter = btn.dataset.tfilter;
+        document.querySelectorAll('.tfilter-btn').forEach(b => {
+          b.className = b === btn
+            ? 'tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-violet-900 text-white border border-violet-900'
+            : 'tfilter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100';
+        });
+        renderTheory();
+      });
+    });
+
+    function openDrawer(topicId) {
+      activeDrawerId = topicId;
+      const item = THEORY_DATA.find(t => t.id === topicId);
+      if (!item) return;
+      $('drawer-body').innerHTML = buildTheoryCard(item);
+      $('theory-drawer').classList.remove('hidden');
+    }
+
+    $('btn-peek-theory').addEventListener('click', () => {
+      const q = activeQuestions[qIdx];
+      if (q) openDrawer(q.theoryId);
+    });
+    $('btn-feedback-theory').addEventListener('click', () => {
+      const q = activeQuestions[qIdx];
+      if (q) openDrawer(q.theoryId);
+    });
+    $('drawer-close').addEventListener('click', () => $('theory-drawer').classList.add('hidden'));
+    $('theory-drawer').addEventListener('click', (e) => {
+      if (e.target === $('theory-drawer')) $('theory-drawer').classList.add('hidden');
+    });
+    $('drawer-open-full').addEventListener('click', () => {
+      $('theory-drawer').classList.add('hidden');
+      tFilter = 'all';
+      tQuery = '';
+      $('theory-search').value = '';
+      switchTab('theory');
+      if (activeDrawerId) {
+        const el = $('topic-' + activeDrawerId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('highlight-ring');
+          setTimeout(() => el.classList.remove('highlight-ring'), 1800);
+        }
+      }
+    });
+
+    // Khởi tạo giao diện ban đầu
+    renderTF();
+    renderShort();
+    renderTheory();
+  </script>
+</body>
+</html>
